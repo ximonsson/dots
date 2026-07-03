@@ -38,7 +38,7 @@ bindkey -e
 # add custom functions
 fpath=($HOME/.local/share/zsh/site-functions/ $fpath)
 
-autoload -Uz compinit
+autoload -Uz compinit && compinit
 compinit
 
 autoload -U +X bashcompinit && bashcompinit

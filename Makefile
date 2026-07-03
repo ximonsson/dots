@@ -16,8 +16,8 @@ lemonbar:
 	ln -s -T $(CURDIR)/lemonbar $(XDG_CONFIG_HOME)/lemonbar
 
 zsh:
-	ln -s $(CURDIR)/zprofile $(HOME)/.zprofile
-	ln -s $(CURDIR)/zshrc $(HOME)/.zshrc
+	#ln -sf $(CURDIR)/zprofile $(HOME)/.zprofile
+	ln -sf $(CURDIR)/zsh/zshrc $(HOME)/.zshrc
 
 x:
 	ln -s -T $(CURDIR)/.Xresources $(HOME)/.Xresources
@@ -35,14 +35,15 @@ picom:
 	ln -s -T $(CURDIR)/picom.conf $(XDG_CONFIG_HOME)/picom.conf
 
 vim:
-	mkdir $(HOME)/.vim
-	ln -s -T $(CURDIR)/vim/.vimrc $(HOME)/.vimrc
-	ln -s -T $(CURDIR)/vim $(HOME)/.vim
+	mkdir -p $(HOME)/.vim
+	ln -sf $(CURDIR)/vim/.vimrc $(HOME)/.vimrc
+	ln -sf $(CURDIR)/vim $(HOME)/.vim
 
 nvim: vim
 	mkdir -p $(XDG_CONFIG_HOME)/nvim
-	ln -sf -T $(CURDIR)/nvim/init.lua $(XDG_CONFIG_HOME)/nvim/init.lua
-	ln -sf -T $(HOME)/.vim/autoload $(XDG_CONFIG_HOME)/nvim/autoload
+	ln -sf $(CURDIR)/nvim/init.lua $(XDG_CONFIG_HOME)/nvim/init.lua
+	ln -sf $(CURDIR)/nvim/lua $(XDG_CONFIG_HOME)/nvim/lua
+	ln -sf $(HOME)/.vim/autoload $(XDG_CONFIG_HOME)/nvim/autoload
 
 weechat:
 	ln -s -T $(CURDIR)/weechat $(HOME)/.weechat
@@ -63,8 +64,8 @@ julia:
 	ln -s $(CURDIR)/julia/startup.jl $(HOME)/.julia/config/startup.jl
 
 tmux:
-	ln -s $(CURDIR)/tmux/.tmux.conf $(HOME)/.tmux.conf
-	ln -s $(CURDIR)/tmux/.tmux.conf.d $(XDG_CONFIG_HOME)/.tmux.conf.d
+	ln -sf $(CURDIR)/tmux/.tmux.conf $(HOME)/.tmux.conf
+	ln -sf $(CURDIR)/tmux/.tmux.conf.d $(XDG_CONFIG_HOME)/.tmux.conf.d
 
 userdirs:
 	ln -s $(CURDIR)/user-dirs.dirs $(XDG_CONFIG_HOME)/user-dirs.dirs
@@ -78,7 +79,7 @@ ruff:
 	mkdir -p $(XDG_CONFIG_HOME)/ruff
 	ln -sf $(CURDIR)/ruff/pyproject.toml $(XDG_CONFIG_HOME)/ruff/pyproject.toml
 
-.PHONY: ruff nvim vim x warpgate gtk pi
+.PHONY: ruff nvim vim x warpgate gtk pi zsh tmux
 
 # Warpgate
 # ---
