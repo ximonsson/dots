@@ -7,16 +7,16 @@
 install: bspwm bash lemonbar x picom weechat nvim mutt aur zsh julia tmux dunst userdirs ruff opencode warpgate gtk pi
 
 sxkhd:
-	ln -s -T $(CURDIR)/sxhkd $(XDG_CONFIG_HOME)/sxhkd
+	ln -sf $(CURDIR)/sxhkd $(XDG_CONFIG_HOME)/sxhkd
 
 bspwm: sxkhd
-	ln -s -T $(CURDIR)/bspwm $(XDG_CONFIG_HOME)/bspwm
+	ln -sf $(CURDIR)/bspwm $(XDG_CONFIG_HOME)/bspwm
 
 lemonbar:
-	ln -s -T $(CURDIR)/lemonbar $(XDG_CONFIG_HOME)/lemonbar
+	ln -sf $(CURDIR)/lemonbar $(XDG_CONFIG_HOME)/lemonbar
 
 zsh:
-	#ln -sf $(CURDIR)/zprofile $(HOME)/.zprofile
+	#ln -sf $(CURDIR)/zsh/zprofile $(HOME)/.zprofile
 	ln -sf $(CURDIR)/zsh/zshrc $(HOME)/.zshrc
 
 x:
