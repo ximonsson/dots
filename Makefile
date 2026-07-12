@@ -81,7 +81,7 @@ ruff:
 	mkdir -p $(XDG_CONFIG_HOME)/ruff
 	ln -sf $(CURDIR)/ruff/pyproject.toml $(XDG_CONFIG_HOME)/ruff/pyproject.toml
 
-.PHONY: ruff nvim vim x warpgate gtk pi zsh tmux
+.PHONY: ruff nvim vim x warpgate gtk pi zsh tmux agents crush
 
 # Warpgate
 # ---
@@ -95,15 +95,22 @@ warpgate:
 	OPENAI_API_KEY=$$(pass openai.com/simon.simonsson@posten.no | grep OPENAI_API_KEY | awk '{ print $$2 }') \
 	$(DOCKER_BIN) compose up warpgate
 
-opencode: opencode/opencode.json opencode/agents opencode/skills
-	ln -s -f -T $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
-	ln -s -f -T $(CURDIR)/opencode/agents $(XDG_CONFIG_HOME)/opencode/agents
-	ln -s -f -T $(CURDIR)/opencode/skills $(XDG_CONFIG_HOME)/opencode/skills
+agents: agents/AGENTS.md
+	ln -sf $(CURDIR)/agents/AGENTS.md $(XDG_CONFIG_HOME)/AGENTS.md
 
-pi: pi/AGENTS.md pi/models.json
+opencode: opencode/opencode.json opencode/agents opencode/skills
+	ln -sf $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
+	ln -sf $(CURDIR)/opencode/agents $(XDG_CONFIG_HOME)/opencode/agents
+	ln -sf $(CURDIR)/opencode/skills $(XDG_CONFIG_HOME)/opencode/skills
+	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(XDG_CONFIG_HOME)/opencode/AGENTS.md
+
+pi: agents pi/models.json
 	mkdir -p $(HOME)/.pi/agent
-	ln -s -f $(CURDIR)/pi/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
-	ln -s -f $(CURDIR)/pi/models.json $(HOME)/.pi/agent/models.json
+	ln -sf $(CURDIR)/pi/models.json $(HOME)/.pi/agent/models.json
+	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
+
+crush:
+	ln -sf $(CURDIR)/crush $(XDG_CONFIG_HOME)/crush
 
 
 # NOT USED
