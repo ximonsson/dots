@@ -38,8 +38,14 @@ bindkey -e
 # add custom functions
 fpath=($HOME/.local/share/zsh/site-functions/ $fpath)
 
+# Add Homebrew's completions to fpath
+if which brew &> /dev/null; then
+	fpath=($(brew --prefix)/share/zsh/site-functions $fpath)
+	#  $(brew --prefix)/share/zsh-completions
+fi
+
 autoload -Uz compinit && compinit
-compinit
+#compinit
 
 autoload -U +X bashcompinit && bashcompinit
 # need to manually load az cli autocompletion because they are for bash
