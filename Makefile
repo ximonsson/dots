@@ -4,6 +4,8 @@
 # NOTE: should change so files are not hidden in the repository and instead the created
 #       symlinks are
 
+DOCKER_BIN=$(shell if [ "$$(uname -s)" = "Linux" ] && command -v nerdctl >/dev/null 2>&1; then echo "nerdctl"; else echo "podman"; fi)
+
 install: bspwm bash lemonbar x picom weechat nvim mutt aur zsh julia tmux dunst userdirs ruff opencode warpgate gtk pi
 
 sxkhd:
@@ -91,7 +93,7 @@ warpgate:
 	MISTRAL_API_KEY=$$(pass mistral.ai/simonsson.simon@gmail.com | grep f00: | awk '{ print $$2 }') \
 	CODESTRAL_API_KEY=$$(pass mistral.ai/simonsson.simon@gmail.com | grep CODESTRAL_API_KEY: | awk '{ print $$2 }') \
 	OPENAI_API_KEY=$$(pass openai.com/simon.simonsson@posten.no | grep OPENAI_API_KEY | awk '{ print $$2 }') \
-	nerdctl compose up warpgate
+	$(DOCKER_BIN) compose up warpgate
 
 opencode: opencode/opencode.json opencode/agents opencode/skills
 	ln -s -f -T $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
