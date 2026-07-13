@@ -1,0 +1,5 @@
+{
+	"tui.editor.deleteCharBackward": ["backspace", "ctrl+h"],
+	"tui.editor.pageUp": ["pageUp", "crtl+shift+y"],
+	"tui.editor.pageDown": ["pageDown", "ctrl+shift+e"]
+}

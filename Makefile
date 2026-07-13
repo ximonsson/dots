@@ -95,10 +95,10 @@ warpgate:
 	OPENAI_API_KEY=$$(pass openai.com/simon.simonsson@posten.no | grep OPENAI_API_KEY | awk '{ print $$2 }') \
 	$(DOCKER_BIN) compose up warpgate
 
-agents: agents/AGENTS.md
+agents:
 	ln -sf $(CURDIR)/agents/AGENTS.md $(XDG_CONFIG_HOME)/AGENTS.md
 
-opencode: opencode/opencode.json opencode/agents opencode/skills
+opencode: agents opencode/opencode.json opencode/agents opencode/skills
 	ln -sf $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
 	ln -sf $(CURDIR)/opencode/agents $(XDG_CONFIG_HOME)/opencode/agents
 	ln -sf $(CURDIR)/opencode/skills $(XDG_CONFIG_HOME)/opencode/skills
@@ -107,6 +107,8 @@ opencode: opencode/opencode.json opencode/agents opencode/skills
 pi: agents pi/models.json
 	mkdir -p $(HOME)/.pi/agent
 	ln -sf $(CURDIR)/pi/models.json $(HOME)/.pi/agent/models.json
+	ln -sf $(CURDIR)/pi/keybindings.json $(HOME)/.pi/agent/keybindings.json
+	ln -sf $(CURDIR)/pi/themes $(HOME)/.pi/agent/themes
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
 
 crush:
