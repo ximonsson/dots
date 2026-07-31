@@ -46,7 +46,7 @@
     "error": "palette1",
     "warning": "palette3",
     "muted": "palette8",
-    "dim": 240,
+    "dim": "palette8",
     "text": "fg",
     "thinkingText": "palette8",
     "selectedBg": "selectionBg",
