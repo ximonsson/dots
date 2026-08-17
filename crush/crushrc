@@ -1,0 +1,5 @@
+lsp add ruff --command ruff --args server --filetypes python
+#lsp add go --command gopls
+#lsp add rust --command rust-analyzer
+#lsp add typescript --command typescript-language-server --args --stdio
+#lsp add terraform --command terraform-ls --args serve
