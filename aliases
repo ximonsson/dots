@@ -7,6 +7,9 @@ alias ll="l -laF"
 
 alias bonsai="tree --filesfirst --gitignore -I '.git'"
 
+# tmp until https://github.com/charmbracelet/colorprofile/issues/76 is fixed
+alias crush='TERM=xterm-256color command crush'
+
 #
 # grep
 # in color and alias for searching directories
@@ -17,29 +20,7 @@ alias fsearch="grep -RIn"
 # the week starts with monday
 alias cal="cal -m -w"
 
-#
-# Monitors
-#
-# for switching between monitors
-function change_monitor
-{
-	xrandr --output $1 --auto --output $2 --off
-	$HOME/.fehbg
-	$XDG_CONFIG_HOME/lemonbar/lemonbarrc &
-	#conky-restart
-}
-LAPTOP_DISPLAY=eDP1
-alias xmonitor='change_monitor $MONITOR $LAPTOP_DISPLAY'
-alias xdisplay='change_monitor $LAPTOP_DISPLAY $MONITOR'
-
-#
-# Good to have
-#
-alias rcp='rsync -ah --progress --info=progress2'
-alias pdf-merge='gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -sOutputFile=$1.pdf file1.pdf file2.pdf'
-
-alias change-font="printf '\e]710;%s\007'"
-
+# Where Am I? For testing VPN
 #alias wai='curl -s http://ip-api.com/json/ | jq -r ".city,.country,.lon,.lat"'
 alias wai='curl -s http://ipwho.is | jq -r ".city,.country,.longitude,.latitude"'
 
@@ -57,27 +38,16 @@ function restart-usb
 }
 
 #
-# Mediaserver
+# Monitors
 #
-function media
+# for switching between monitors
+function change_monitor
 {
-	url="$MEDIASERVER/$1/"
-	if [ "$2" ]
-	then
-		url="$url?id=$2"
-	fi
-	curl $url | python -m json.tool | less
+	xrandr --output $1 --auto --output $2 --off
+	$HOME/.fehbg
+	$XDG_CONFIG_HOME/lemonbar/lemonbarrc &
+	#conky-restart
 }
-
-function media-play-episode
-{
-	mplayer "$MEDIASERVER/shows/stream/?id=$1&season=$2&episode=$3"
-}
-
-#
-# Docker
-#
-alias docker-clear="\
-	docker volume ls -qf dangling=true | xargs -r docker volume rm && \
-	docker ps --filter status=dead --filter status=exited -aq | xargs -r docker rm -v && \
-	docker images --no-trunc | grep '<none>' | awk '{ print $3 }' | xargs -r docker rmi"
+LAPTOP_DISPLAY=eDP1
+alias xmonitor='change_monitor $MONITOR $LAPTOP_DISPLAY'
+alias xdisplay='change_monitor $LAPTOP_DISPLAY $MONITOR'
