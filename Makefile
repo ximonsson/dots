@@ -109,6 +109,7 @@ pi: agents pi/models.json
 	ln -sf $(CURDIR)/pi/models.json $(HOME)/.pi/agent/models.json
 	ln -sf $(CURDIR)/pi/keybindings.json $(HOME)/.pi/agent/keybindings.json
 	ln -sf $(CURDIR)/pi/themes $(HOME)/.pi/agent/themes
+	ln -sf $(CURDIR)/pi/extensions $(HOME)/.pi/agent/extensions
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
 
 crush:
