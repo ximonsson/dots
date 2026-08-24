@@ -28,10 +28,10 @@ class PromptEditor extends CustomEditor {
 
 	render(width: number): string[] {
 		const editorWidth = Math.max(1, width);
+		const prefixWidth = Math.max(visibleWidth(this.rocket), visibleWidth(this.continuation));
 		const lines = super
-			.render(editorWidth)
-			.filter((line) => !isHorizontalBorder(line))
-			.map((line) => truncateToWidth(line, editorWidth, ""));
+			.render(Math.max(1, editorWidth - prefixWidth))
+			.filter((line) => !isHorizontalBorder(line));
 
 		while (lines.length < 2) {
 			lines.push(" ".repeat(editorWidth));
@@ -39,7 +39,9 @@ class PromptEditor extends CustomEditor {
 
 		return lines.map((line, index) => {
 			const prefix = index === 0 ? this.rocket : this.continuation;
-			return prefix + truncateToWidth(line, Math.max(0, editorWidth - visibleWidth(prefix)), "");
+			const result = prefix + truncateToWidth(line, Math.max(0, editorWidth - visibleWidth(prefix)), "");
+			const fitted = truncateToWidth(result, editorWidth, "");
+			return fitted + " ".repeat(Math.max(0, editorWidth - visibleWidth(fitted)));
 		});
 	}
 }
