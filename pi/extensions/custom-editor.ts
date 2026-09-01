@@ -53,8 +53,8 @@ export default function(pi: ExtensionAPI) {
 				tui,
 				theme,
 				keybindings,
-				ctx.ui.theme.fg("mdLink", " ") + " ",
-				ctx.ui.theme.fg("mdLink", " ⋮") + " ",
+				ctx.ui.theme.fg("accent", "󱚠 ") + " ",
+				ctx.ui.theme.fg("accent", "⋮ ") + " ",
 			),
 		);
 	});

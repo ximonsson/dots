@@ -51,8 +51,8 @@
     "text": "fg",
     "thinkingText": "dim",
     "selectedBg": "selectionBg",
-    "userMessageBg": "palette8",
-    "userMessageText": "fg",
+    "userMessageBg": "palette0",
+    "userMessageText": "palette12",
     "customMessageBg": "#293e40",
     "customMessageText": "fg",
     "customMessageLabel": "palette4",
@@ -64,7 +64,7 @@
     "mdHeading": "palette4",
     "mdLink": "blue",
     "mdLinkUrl": "palette6",
-    "mdCode": "palette6",
+    "mdCode": "palette11",
     "mdCodeBlock": "",
     "mdCodeBlockBorder": "bg",
     "mdQuote": "palette0",
@@ -90,6 +90,6 @@
     "thinkingHigh": 253,
     "thinkingXhigh": 254,
     "thinkingMax": 250,
-    "bashMode": "orange"
+    "bashMode": "palette13"
   }
 }
