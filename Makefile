@@ -81,7 +81,7 @@ ruff:
 	mkdir -p $(XDG_CONFIG_HOME)/ruff
 	ln -sf $(CURDIR)/ruff/pyproject.toml $(XDG_CONFIG_HOME)/ruff/pyproject.toml
 
-.PHONY: ruff nvim vim x warpgate gtk pi zsh tmux agents crush
+.PHONY: ruff nvim vim x warpgate gtk pi pic zsh tmux agents crush
 
 # Warpgate
 # ---
@@ -93,6 +93,7 @@ warpgate:
 	MISTRAL_API_KEY=$$(pass mistral.ai/simonsson.simon@gmail.com | grep f00: | awk '{ print $$2 }') \
 	CODESTRAL_API_KEY=$$(pass mistral.ai/simonsson.simon@gmail.com | grep CODESTRAL_API_KEY: | awk '{ print $$2 }') \
 	OPENAI_API_KEY=$$(pass openai.com/simon.simonsson@posten.no | grep OPENAI_API_KEY | awk '{ print $$2 }') \
+	LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true \
 	$(DOCKER_BIN) compose up warpgate
 
 agents:
@@ -104,7 +105,7 @@ opencode: agents opencode/opencode.json opencode/agents opencode/skills
 	ln -sf $(CURDIR)/opencode/skills $(XDG_CONFIG_HOME)/opencode/skills
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(XDG_CONFIG_HOME)/opencode/AGENTS.md
 
-pi: agents pi/models.json
+pi: agents pi/models.json pic
 	mkdir -p $(HOME)/.pi/agent
 	ln -sf $(CURDIR)/pi/models.json $(HOME)/.pi/agent/models.json
 	ln -sf $(CURDIR)/pi/keybindings.json $(HOME)/.pi/agent/keybindings.json
@@ -112,8 +113,16 @@ pi: agents pi/models.json
 	ln -sf $(CURDIR)/pi/extensions $(HOME)/.pi/agent/extensions
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
 
+pic:
+	mkdir -p $(HOME)/.local/bin
+	ln -sf $(CURDIR)/pi/pic.sh $(HOME)/.local/bin/pic
+	$(DOCKER_BIN) build pi -t pi-coding-agent
+
 crush:
 	ln -sf $(CURDIR)/crush $(XDG_CONFIG_HOME)/crush
+
+$(HOME)/.duckdbrc: .duckdbrc
+	ln -s $(CURDIR)/.duckdbrc $@
 
 
 # NOT USED
