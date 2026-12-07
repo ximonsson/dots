@@ -3,11 +3,14 @@ services:
   warpgate:
     image: ghcr.io/berriai/litellm-non_root:main-latest
     pull_policy: always
-    network_mode: host
+    #network_mode: host
+    ports:
+      - 4000:4000
     environment:
       - MISTRAL_API_KEY
       - CODESTRAL_API_KEY
       - OPENAI_API_KEY
+      - LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY
     volumes:
       - ./warpgate/config.yaml:/app/config.yaml
     command: ["--config", "/app/config.yaml", "--detailed_debug"]
