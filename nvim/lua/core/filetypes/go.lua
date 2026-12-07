@@ -16,10 +16,10 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = "*.go",
   callback = function()
-	-- Organize imports
-	utils.organize_imports()
-	-- Format using LSP
-	vim.lsp.buf.format({ async = false })
+    -- Organize imports
+    utils.organize_imports()
+    -- Format using LSP
+    vim.lsp.buf.format({ async = false })
   end,
   desc = "Organize imports and format Go files on save",
 })
