@@ -1,5 +1,5 @@
 litellm_settings:
-  drop_params: true
+  drop_params: false
 
 model_list:
 
@@ -7,8 +7,16 @@ model_list:
     litellm_params:
       model: "mistral/mistral-medium-latest"
       api_key: "os.environ/MISTRAL_API_KEY"
-      api_base: "https://api.mistral.ai/v1"
 
+  - model_name: "mistral-small-latest"
+    litellm_params:
+      model: "mistral/mistral-small-latest"
+      api_key: "os.environ/MISTRAL_API_KEY"
+
+  - model_name: "mistral-large"
+    litellm_params:
+      model: "mistral/mistral-large"
+      api_key: "os.environ/MISTRAL_API_KEY"
 
 general_settings:
 
