@@ -4,3 +4,6 @@ font-size = 9
 window-decoration = none
 window-padding-x = 20
 window-padding-y = 20
+
+clipboard-write = allow
+clipboard-read = allow
