@@ -42,6 +42,8 @@ for entry in "$HOME"/.pi/agent/* "$HOME"/.pi/agent/.[!.]*; do
   AGENT_MOUNTS+=(-v "$(resolve "$entry"):/home/agent/.pi/agent/$(basename "$entry")")
 done
 
+mkdir -p "$HOME/.cache/uv"
+
 exec "$CONTAINER_BIN" run --rm -it \
   -e TERM=xterm-256color \
   -e COLORTERM=truecolor \
@@ -50,6 +52,7 @@ exec "$CONTAINER_BIN" run --rm -it \
   -v "$PWD:/work" \
   ${AGENT_MOUNTS[@]+"${AGENT_MOUNTS[@]}"} \
   -v "$HOME/.agents:/home/agent/.agents" \
+  -v "$HOME/.cache/uv:/home/agent/.cache/uv" \
   -v "$HOME/.azure:/home/agent/.azure" \
   -v "$HOME/.databricks:/home/agent/.databricks" \
   -v "$(resolve "$HOME/.databrickscfg"):/home/agent/.databrickscfg" \
