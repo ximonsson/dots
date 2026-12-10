@@ -42,17 +42,25 @@ for entry in "$HOME"/.pi/agent/* "$HOME"/.pi/agent/.[!.]*; do
   AGENT_MOUNTS+=(-v "$(resolve "$entry"):/home/agent/.pi/agent/$(basename "$entry")")
 done
 
-mkdir -p "$HOME/.cache/uv"
+UV_CACHE_VOLUME=uv-cache
+"$CONTAINER_BIN" volume inspect "$UV_CACHE_VOLUME" >/dev/null 2>&1 || \
+  "$CONTAINER_BIN" volume create "$UV_CACHE_VOLUME" >/dev/null
+NPM_CACHE_VOLUME=npm-cache
+"$CONTAINER_BIN" volume inspect "$NPM_CACHE_VOLUME" >/dev/null 2>&1 || \
+  "$CONTAINER_BIN" volume create "$NPM_CACHE_VOLUME" >/dev/null
 
 exec "$CONTAINER_BIN" run --rm -it \
+  -e UV_PROJECT_ENVIRONMENT=/tmp/uv-venv \
   -e TERM=xterm-256color \
   -e COLORTERM=truecolor \
   --user "$(id -u):$(id -g)" \
   ${ENV_ARGS[@]+"${ENV_ARGS[@]}"} \
   -v "$PWD:/work" \
   ${AGENT_MOUNTS[@]+"${AGENT_MOUNTS[@]}"} \
+  -v "$(resolve "$REPO_ROOT/pi/bender-smoking.ansi"):/home/agent/.pi/agent/bender-smoking.ansi:ro" \
   -v "$HOME/.agents:/home/agent/.agents" \
-  -v "$HOME/.cache/uv:/home/agent/.cache/uv" \
+  -v "$UV_CACHE_VOLUME:/home/agent/.cache/uv" \
+  -v "$NPM_CACHE_VOLUME:/home/agent/.npm" \
   -v "$HOME/.azure:/home/agent/.azure" \
   -v "$HOME/.databricks:/home/agent/.databricks" \
   -v "$(resolve "$HOME/.databrickscfg"):/home/agent/.databrickscfg" \
