@@ -26,7 +26,8 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("session_start", (_event, ctx) => {
 		if (ctx.mode === "tui") {
-			state!.marker = () => ctx.ui.theme.fg("borderAccent", "▏");
+			const marker = ctx.ui.theme.fg("borderAccent", " ▍");
+			state!.marker = () => marker;
 		}
 	});
 }

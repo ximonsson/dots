@@ -52,7 +52,7 @@
     "thinkingText": "dim",
     "selectedBg": "selectionBg",
     "userMessageBg": "bg",
-    "userMessageText": "fg",
+    "userMessageText": "#aaaaaa",
     "customMessageBg": "#293e40",
     "customMessageText": "fg",
     "customMessageLabel": "palette4",

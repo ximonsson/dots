@@ -111,6 +111,7 @@ pi: agents pi/models.json pic
 	ln -sf $(CURDIR)/pi/keybindings.json $(HOME)/.pi/agent/keybindings.json
 	ln -sf $(CURDIR)/pi/themes $(HOME)/.pi/agent/themes
 	ln -sf $(CURDIR)/pi/extensions $(HOME)/.pi/agent/extensions
+	ln -sf $(CURDIR)/pi/APPEND_SYSTEM.md $(HOME)/.pi/agent/APPEND_SYSTEM.md
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
 
 pic:
