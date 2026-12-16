@@ -56,6 +56,7 @@ exec "$CONTAINER_BIN" run --rm -it \
   --user "$(id -u):$(id -g)" \
   ${ENV_ARGS[@]+"${ENV_ARGS[@]}"} \
   -v "$PWD:/work" \
+  --tmpfs /work/node_modules \
   ${AGENT_MOUNTS[@]+"${AGENT_MOUNTS[@]}"} \
   -v "$(resolve "$REPO_ROOT/pi/bender-smoking.ansi"):/home/agent/.pi/agent/bender-smoking.ansi:ro" \
   -v "$HOME/.agents:/home/agent/.agents" \
