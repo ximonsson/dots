@@ -38,7 +38,7 @@ require('minuet').setup{
     },
     openai_compatible = {
       name = 'llama.cpp',
-      -- llama-server ignores this unless started with --alias
+      -- router picks the GGUF from this field; must match /v1/models
       model = 'qwen2.5-coder-3b-instruct-q2_k',
       end_point = 'http://localhost:8080/v1/chat/completions',
       api_key = function () return 'llama' end,
