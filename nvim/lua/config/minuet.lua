@@ -20,22 +20,27 @@ require('minuet').setup{
     },
   },
   provider_options = {
-    codestral = {
-      model = 'codestral-latest',
-      end_point = "http://localhost:4000/mistral/v1/fim/completions",
-      api_key = function () return "xxx" end,
+    openai_compatible = {
+      name = 'Ollama',
+      model = 'qwen2.5-coder:7b',
+      end_point = 'http://localhost:11434/v1/chat/completions',
+      api_key = function () return 'ollama' end,
       stream = true,
-      --template = {
-        --prompt = "See [Prompt Section for default value]",
-        --suffix = "See [Prompt Section for default value]",
-      --},
       optional = {
         max_tokens = 256,
-        stop = { '\n\n' },
-        top_p = 1,
         temperature = 0,
+      },
+      system = {
+        -- Written by the pi "hold-my-beer" skill, read fresh on each completion.
+        guidelines = function ()
+          local f = io.open(vim.fn.getcwd() .. '/.pi/completion-context.md', 'r')
+          if not f then return '' end
+          local content = f:read('*a')
+          f:close()
+          return '# Session context\n' .. content
+        end,
       },
     },
   },
-  provider = "codestral",
+  provider = 'openai_compatible',
 }
