@@ -1,7 +1,7 @@
 ---
 name: hold-my-beer
 description: >-
-  Refresh .pi/completion-context.md, the brief for the inline completion model.
+  Refresh .tmp/hold-my-beer.md, the brief for the inline completion model.
   Invoke when starting a task, switching tasks or subtasks, after reading a
   Linear issue, after a branch change, and whenever completion-relevant
   decisions were made this session. Also invoke when I ask for better
@@ -13,7 +13,7 @@ description: >-
 Hand context from this agent session over to the small inline-completion
 model, which sees only this file plus a few lines around the cursor.
 
-Rewrite `.pi/completion-context.md` in full, based on the current session
+Rewrite `.tmp/hold-my-beer.md` in full, based on the current session
 state. Keep it under ~50 lines. It must be forward-looking, not a changelog:
 write what I am likely to type next, not what we already finished.
 

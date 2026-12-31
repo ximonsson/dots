@@ -19,7 +19,8 @@ require('minuet').setup{
       dismiss = '<A-e>',
     },
   },
-  provider_options = {    codestral = {
+  provider_options = {
+    codestral = {
       model = 'codestral-latest',
       end_point = "http://localhost:4000/mistral/v1/fim/completions",
       api_key = function () return "xxx" end,
@@ -35,7 +36,6 @@ require('minuet').setup{
         temperature = 0,
       },
     },
-  },
     openai_compatible = {
       name = 'llama.cpp',
       -- llama-server ignores this unless started with --alias

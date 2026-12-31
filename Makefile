@@ -98,6 +98,8 @@ warpgate:
 
 agents:
 	ln -sf $(CURDIR)/agents/AGENTS.md $(XDG_CONFIG_HOME)/AGENTS.md
+	mkdir -p $(XDG_CONFIG_HOME)/agents
+	ln -sf $(CURDIR)/agents/skills $(XDG_CONFIG_HOME)/agents/skills
 
 opencode: agents opencode/opencode.json opencode/agents opencode/skills
 	ln -sf $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
@@ -111,7 +113,7 @@ pi: agents pi/models.json pic
 	ln -sf $(CURDIR)/pi/keybindings.json $(HOME)/.pi/agent/keybindings.json
 	ln -sf $(CURDIR)/pi/themes $(HOME)/.pi/agent/themes
 	ln -sf $(CURDIR)/pi/extensions $(HOME)/.pi/agent/extensions
-	ln -sf $(CURDIR)/agents/skills $(HOME)/.pi/agent/skills
+	ln -sf $(XDG_CONFIG_HOME)/agents/skills $(HOME)/.pi/agent/skills
 	ln -sf $(CURDIR)/pi/APPEND_SYSTEM.md $(HOME)/.pi/agent/APPEND_SYSTEM.md
 	ln -sf $(XDG_CONFIG_HOME)/AGENTS.md $(HOME)/.pi/agent/AGENTS.md
 
