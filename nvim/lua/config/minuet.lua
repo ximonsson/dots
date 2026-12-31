@@ -21,10 +21,11 @@ require('minuet').setup{
   },
   provider_options = {
     openai_compatible = {
-      name = 'Ollama',
-      model = 'qwen2.5-coder:7b',
-      end_point = 'http://localhost:11434/v1/chat/completions',
-      api_key = function () return 'ollama' end,
+      name = 'llama.cpp',
+      -- llama-server ignores this unless started with --alias
+      model = 'qwen2.5-coder-7b-instruct',
+      end_point = 'http://localhost:8080/v1/chat/completions',
+      api_key = function () return 'llama' end,
       stream = true,
       optional = {
         max_tokens = 256,
