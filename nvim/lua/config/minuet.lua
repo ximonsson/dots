@@ -39,7 +39,7 @@ require('minuet').setup{
     openai_compatible = {
       name = 'llama.cpp',
       -- llama-server ignores this unless started with --alias
-      model = 'qwen2.5-coder-7b-instruct',
+      model = 'qwen2.5-coder-3b-instruct-q2_k',
       end_point = 'http://localhost:8080/v1/chat/completions',
       api_key = function () return 'llama' end,
       stream = true,
@@ -60,4 +60,12 @@ require('minuet').setup{
     },
   },
   provider = 'openai_compatible',
+}
+
+-- Models served by the llama.cpp router, offered by :Minuet change_model.
+-- Names must match http://localhost:8080/v1/models exactly.
+require('minuet.modelcard').models.openai_compatible['llama.cpp'] = {
+  'qwen2.5-coder-0.5b-instruct-q2_k',
+  'qwen2.5-coder-1.5b-instruct-q2_k',
+  'qwen2.5-coder-3b-instruct-q2_k',
 }
