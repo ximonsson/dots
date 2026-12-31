@@ -19,7 +19,23 @@ require('minuet').setup{
       dismiss = '<A-e>',
     },
   },
-  provider_options = {
+  provider_options = {    codestral = {
+      model = 'codestral-latest',
+      end_point = "http://localhost:4000/mistral/v1/fim/completions",
+      api_key = function () return "xxx" end,
+      stream = true,
+      --template = {
+        --prompt = "See [Prompt Section for default value]",
+        --suffix = "See [Prompt Section for default value]",
+      --},
+      optional = {
+        max_tokens = 256,
+        stop = { '\n\n' },
+        top_p = 1,
+        temperature = 0,
+      },
+    },
+  },
     openai_compatible = {
       name = 'llama.cpp',
       -- llama-server ignores this unless started with --alias
@@ -32,9 +48,9 @@ require('minuet').setup{
         temperature = 0,
       },
       system = {
-        -- Written by the pi "hold-my-beer" skill, read fresh on each completion.
+        -- Written by the "hold-my-beer" skill, read fresh on each completion.
         guidelines = function ()
-          local f = io.open(vim.fn.getcwd() .. '/.pi/completion-context.md', 'r')
+          local f = io.open(vim.fn.getcwd() .. '/.tmp/hold-my-beer.md', 'r')
           if not f then return '' end
           local content = f:read('*a')
           f:close()
