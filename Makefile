@@ -98,6 +98,8 @@ warpgate:
 
 agents:
 	ln -sf $(CURDIR)/agents/AGENTS.md $(XDG_CONFIG_HOME)/AGENTS.md
+	mkdir -p $(HOME)/.agents
+	ln -sf $(CURDIR)/agents/skills $(HOME)/.agents/skills
 
 opencode: agents opencode/opencode.json opencode/agents opencode/skills
 	ln -sf $(CURDIR)/opencode/opencode.json $(XDG_CONFIG_HOME)/opencode/opencode.json
